@@ -17,6 +17,10 @@ No own ban database: bans live where VI:MP keeps them (`bans.json`), so `unban` 
 
 ## Install
 
+**From the VI:MP launcher / [resources.vimp.app](https://resources.vimp.app):** install it, then add the `add_ace` line below to `server.cfg` yourself – the resource needs it to call `ban`.
+
+**By hand:**
+
 1. Copy the folder `van-ban` into your server's `resources`.
 2. Add to `server.cfg`:
    ```cfg
