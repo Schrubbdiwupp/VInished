@@ -85,4 +85,4 @@ AddEventHandler('playerDropped', function()
 	if pending[src] and not pending[src].done then ban(src) end   -- left during the scene: banned anyway
 end)
 
-print('[van-ban] ready. Meow! 🐾')
+print('[van-ban] ready. Meow! =^.^=')
