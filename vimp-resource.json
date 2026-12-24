@@ -1,6 +1,6 @@
 {
-  "name": "van-ban",
-  "title": "Van-Ban System",
+  "name": "vinished",
+  "title": "VInished",
   "version": "1.0.0",
   "kind": "server",
   "summary": "Ban with style: a van and two men in suits pick up the banned player, then VI:MP's built-in ban.",
@@ -8,5 +8,5 @@
   "license": "MIT",
   "minVimp": "0.3.8-beta.1",
   "tags": ["admin", "moderation", "ban", "fun"],
-  "homepage": "https://github.com/Schrubbdiwupp/Van-Ban-System"
+  "homepage": "https://github.com/Schrubbdiwupp/VInished"
 }

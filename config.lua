@@ -1,7 +1,7 @@
--- Van-Ban System – settings
+-- VInished – settings
 Config = {}
 
--- Who may use /vanban and /vanbantest (ACE object; admins usually have command.ban already)
+-- Who may use /vinish and /vinishtest (ACE object; admins usually have command.ban already)
 Config.Permission = 'command.ban'
 
 -- The server bans after this many seconds at the latest, even if the scene hangs or the player cancels it
@@ -24,7 +24,7 @@ Config.Texts = {
 		permanent = 'Duration: permanent',
 		duration  = 'Duration: %d minutes',
 		test      = 'Just a test – you stay. 🐾',
-		test_done = 'Van-Ban test finished. Meow!',
+		test_done = 'VInished test finished. Meow!',
 	},
 	de = {
 		shout     = 'Sie da! Mitkommen. Sofort.',
@@ -33,6 +33,6 @@ Config.Texts = {
 		permanent = 'Dauer: für immer',
 		duration  = 'Dauer: %d Minuten',
 		test      = 'Nur ein Test – du bleibst hier. 🐾',
-		test_done = 'Van-Ban-Test beendet. Miau!',
+		test_done = 'VInished-Test beendet. Miau!',
 	},
 }

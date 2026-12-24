@@ -1,4 +1,6 @@
-# 🕶️🚐 Van-Ban System
+# 🕶️🚐 VInished
+
+*They came in a van. He vanished.*
 
 **A ban with style for [VI:MP](https://vimp.app) servers (GTA VI multiplayer).**
 When an admin bans someone, a van rolls up behind them, two men in suits walk over – *"You there! Come with us. Now."* –
@@ -11,8 +13,8 @@ No own ban database: bans live where VI:MP keeps them (`bans.json`), so `unban` 
 
 | Command | Who | What |
 |---|---|---|
-| `/vanban <player id> <minutes> <reason>` | admins | The scene, then the ban. `0` minutes = permanent. Also works from the server console. |
-| `/vanbantest [player id]` | admins | Only the scene, **no ban**. Without an id: on yourself. You end up where you stood. |
+| `/vinish <player id> <minutes> <reason>` | admins | The scene, then the ban. `0` minutes = permanent. Also works from the server console. |
+| `/vinishtest [player id]` | admins | Only the scene, **no ban**. Without an id: on yourself. You end up where you stood. |
 | `unban <identifier\|#n>` / `banlist` | admins | VI:MP's own commands, unchanged. |
 
 ## Install
@@ -21,11 +23,11 @@ No own ban database: bans live where VI:MP keeps them (`bans.json`), so `unban` 
 
 **By hand:**
 
-1. Copy the folder `van-ban` into your server's `resources`.
+1. Copy the folder `vinished` into your server's `resources`.
 2. Add to `server.cfg`:
    ```cfg
-   ensure van-ban
-   add_ace resource.van-ban command.ban allow
+   ensure vinished
+   add_ace resource.vinished command.ban allow
    ```
    The second line lets the resource call VI:MP's `ban`. Admins need `command.ban` (VI:MP's default admin setup has it).
 3. Restart the server.
@@ -37,7 +39,7 @@ No own ban database: bans live where VI:MP keeps them (`bans.json`), so `unban` 
 
 | Key | Default | Meaning |
 |---|---|---|
-| `Config.Permission` | `command.ban` | ACE object for `/vanban` and `/vanbantest` |
+| `Config.Permission` | `command.ban` | ACE object for `/vinish` and `/vinishtest` |
 | `Config.MaxSceneSeconds` | `20` | The ban happens after this many seconds **at the latest**, scene or not |
 | `Config.Vans` | Speedo, Burrito, Granger | 64-bit model keys, the first that spawns is used |
 | `Config.Agents` | `cs_hitman`, … | Model names of the men in suits |
@@ -51,7 +53,7 @@ No own ban database: bans live where VI:MP keeps them (`bans.json`), so `unban` 
 - **Only the banned player sees the van.** VI:MP does not share NPCs between players; the others just see them vanish.
 - **VI:MP 0.3.8 has no `DoScreenFadeOut/In` and no `SetVehicleColours`.** The black screen is drawn by the resource's
   own page; the van keeps the colour the game gives it (a bright yellow men-in-black van has its charm).
-- Anything the game build cannot do is reported in the server log (`[van-ban] <player> reports: …`).
+- Anything the game build cannot do is reported in the server log (`[vinished] <player> reports: …`).
 - Tested on VI:MP **0.3.8-beta.1**.
 
 ## Credits
@@ -64,8 +66,8 @@ MIT licensed: use it, change it, ship it – just keep the names in.
 ### Kurz auf Deutsch
 
 Bann mit Show für VI:MP: Ein Van holt den Spieler ab, Männer in Anzügen, Schwarzbild, Fahrt, „ABGEHOLT“ – danach
-das eingebaute `ban` von VI:MP. Befehle: `/vanban <ID> <Minuten|0> <Grund>`, `/vanbantest [ID]` (nur Show, kein Bann).
-Einbau: Ordner nach `resources`, in die `server.cfg` `ensure van-ban` und `add_ace resource.van-ban command.ban allow`.
+das eingebaute `ban` von VI:MP. Befehle: `/vinish <ID> <Minuten|0> <Grund>`, `/vinishtest [ID]` (nur Show, kein Bann).
+Einbau: Ordner nach `resources`, in die `server.cfg` `ensure vinished` und `add_ace resource.vinished command.ban allow`.
 Texte auf dem Bildschirm automatisch Deutsch oder Englisch.
 
 *Schrubbdiwupp & TARS – Miau!* 🐾

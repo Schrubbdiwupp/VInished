@@ -1,4 +1,4 @@
--- Van-Ban System – client: the men-in-black scene
+-- VInished – client: the men-in-black scene
 -- A van behind the player, two men in suits walk up, the screen goes black, the player sits in the van, it drives
 -- off, "PICKED UP". Every game function a build might lack is called guarded (pcall) and reported to the server.
 -- The van and the agents exist only on the banned player's PC (VI:MP does not share NPCs).
@@ -137,7 +137,7 @@ local function scene(d)
 	Wait(6000)
 	black(true, 900)
 
-	if #missing > 0 then TriggerServerEvent('vanban:log', table.concat(missing, ' | ')) end
+	if #missing > 0 then TriggerServerEvent('vinished:log', table.concat(missing, ' | ')) end
 
 	if d.test then
 		-- 5a) test: back to where the player stood, everything gone
@@ -153,17 +153,17 @@ local function scene(d)
 		running = false
 	else
 		-- 5b) for real: the screen stays black, the server bans now
-		TriggerServerEvent('vanban:done')
+		TriggerServerEvent('vinished:done')
 	end
 end
 
-RegisterNetEvent('vanban:scene', function(d)
+RegisterNetEvent('vinished:scene', function(d)
 	if running then return end
 	CreateThread(function()
 		local ok, err = pcall(scene, d or {})
 		if not ok then
-			TriggerServerEvent('vanban:log', 'scene aborted: ' .. tostring(err))
-			if d and not d.test then TriggerServerEvent('vanban:done') end
+			TriggerServerEvent('vinished:log', 'scene aborted: ' .. tostring(err))
+			if d and not d.test then TriggerServerEvent('vinished:done') end
 			cleanup()
 			pcall(SetGameKeyboardBlocked, false)
 			pcall(FreezeEntityPosition, PlayerPedId(), false)
