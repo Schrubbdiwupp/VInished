@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<!-- Van-Ban System – screen. Klappkatz colours: wine red #7a1f35, pink #f2a7c3 -->
+<style>
+  html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;font-family:"Segoe UI",Arial,sans-serif}
+  #black{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .7s}
+  #shout{position:absolute;left:50%;bottom:16%;transform:translateX(-50%);padding:14px 26px;border-radius:12px;
+    background:rgba(20,6,12,.82);color:#ffd6e7;font-size:26px;font-weight:600;border:2px solid #7a1f35;display:none}
+  #banner{position:absolute;inset:0;display:none;align-items:center;justify-content:center}
+  .card{background:linear-gradient(160deg,#5a1028,#7a1f35);border:3px solid #f2a7c3;border-radius:18px;padding:34px 60px;
+    text-align:center;color:#ffe3ef;box-shadow:0 0 60px rgba(242,167,195,.35)}
+  .cat{font-size:40px;margin-bottom:6px}
+  .title{font-size:64px;font-weight:900;letter-spacing:6px;color:#fff}
+  .line{font-size:24px;margin-top:10px}
+  .test{font-size:20px;margin-top:16px;color:#f2a7c3}
+  .sign{font-size:14px;margin-top:18px;color:#f2a7c3;opacity:.8}
+  #toast{position:absolute;right:30px;top:30px;padding:12px 20px;border-radius:10px;background:#7a1f35;color:#ffe3ef;
+    font-size:20px;display:none;border:2px solid #f2a7c3}
+</style></head>
+<body>
+  <div id="black"></div>
+  <div id="shout"></div>
+  <div id="banner"><div class="card">
+    <div class="cat">🕶️🐾</div>
+    <div class="title" id="title"></div>
+    <div class="line" id="reason"></div>
+    <div class="line" id="duration"></div>
+    <div class="test" id="test"></div>
+    <div class="sign">Van-Ban System · Schrubbdiwupp &amp; TARS · Meow</div>
+  </div></div>
+  <div id="toast"></div>
+<script>
+const $ = id => document.getElementById(id);
+let shoutTimer = null, toastTimer = null;
+window.addEventListener('message', e => {
+  const d = e.data || {};
+  if (d.type === 'shout') {
+    $('shout').textContent = d.text; $('shout').style.display = 'block';
+    clearTimeout(shoutTimer); shoutTimer = setTimeout(() => $('shout').style.display = 'none', 4000);
+  } else if (d.type === 'banner') {
+    $('shout').style.display = 'none';
+    $('title').textContent = d.title || ''; $('reason').textContent = d.reason || '';
+    $('duration').textContent = d.duration || ''; $('test').textContent = d.test || '';
+    $('banner').style.display = 'flex';
+  } else if (d.type === 'black') {
+    $('black').style.transition = 'opacity ' + ((d.ms || 700) / 1000) + 's';
+    $('black').style.opacity = d.on ? '1' : '0';
+  } else if (d.type === 'off') {
+    $('banner').style.display = 'none'; $('shout').style.display = 'none';
+  } else if (d.type === 'toast') {
+    $('toast').textContent = d.text; $('toast').style.display = 'block';
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').style.display = 'none', 4000);
+  }
+});
+</script></body></html>
