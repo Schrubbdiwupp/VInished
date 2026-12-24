@@ -2,6 +2,8 @@
 
 *They came in a van. He vanished.*
 
+![VInished in game](https://raw.githubusercontent.com/Schrubbdiwupp/VInished/main/media/screenshot-1.webp)
+
 **A ban with style for [VI:MP](https://vimp.app) servers (GTA VI multiplayer).**
 When an admin bans someone, a van rolls up behind them, two men in suits walk over – *"You there! Come with us. Now."* –
 the screen goes black, the player finds himself in the back of the van, it drives off, and a big **PICKED UP** card
