@@ -1,7 +1,7 @@
 {
   "name": "vinished",
   "title": "VInished",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "kind": "server",
   "summary": "Ban with style: a van and two men in suits pick up the banned player, then VI:MP's built-in ban.",
   "authors": [

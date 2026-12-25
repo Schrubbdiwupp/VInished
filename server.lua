@@ -29,6 +29,12 @@ local function ban(id)
 	local p = pending[id]
 	if not p or p.done then return end
 	p.done = true
+	if p.noBan then   -- scene only: another anti-cheat records the ban itself, we just see the player out
+		print(('[vinished] %s | %s picked up (scene only) by %s | %s'):format(os.date('%Y-%m-%d %H:%M:%S'), p.player, p.admin, p.reason))
+		if GetPlayerName(id) then DropPlayer(id, 'VInished: ' .. p.reason) end
+		pending[id] = nil
+		return
+	end
 	-- online: by player id (VI:MP takes all their identifiers); gone: the identifier noted at the start
 	local target = GetPlayerName(id) and tostring(id) or p.uid or p.license
 	if not target then print('[vinished] no identifier for ' .. p.player .. ' – NOT banned!') pending[id] = nil return end
@@ -40,25 +46,45 @@ local function ban(id)
 	end)
 end
 
+-- Start a pick-up. Used by the command, the export and the event. noBan = play the scene but let the caller ban.
+-- Returns true, or false + a short reason.
+local function startPickup(id, minutes, reason, who, noBan)
+	id = tonumber(id)
+	if not id or not GetPlayerName(id) then return false, 'player not online' end
+	if pending[id] then return false, 'already being picked up' end
+	minutes = math.max(0, math.floor(tonumber(minutes) or 0))
+	reason = clean(reason)
+	pending[id] = {
+		minutes = minutes, reason = reason, noBan = noBan and true or nil,
+		admin = who or 'anti-cheat', player = nameOf(id),
+		uid = GetPlayerIdentifierByType(id, 'uid'), license = GetPlayerIdentifierByType(id, 'license'),
+	}
+	TriggerClientEvent('vinished:scene', id, { minutes = minutes, reason = reason, test = false })
+	SetTimeout((Config.MaxSceneSeconds + math.max(0, (Config.RideSeconds or 6) - 6)) * 1000, function() ban(id) end)   -- safety net
+	return true
+end
+
 local function cmdBan(src, args)
 	if not allowed(src) then reply(src, 'Not allowed.') return end
 	local id, minutes = tonumber(args[1]), tonumber(args[2])
 	if not id or not minutes or minutes < 0 then
 		reply(src, ('Usage: /%s <player id> <minutes, 0 = permanent> <reason>'):format(Config.Commands.ban[1] or 'vban')) return
 	end
-	if not GetPlayerName(id) then reply(src, 'Player ' .. tostring(id) .. ' is not online.') return end
-	if pending[id] then reply(src, nameOf(id) .. ' is already being picked up.') return end
-	minutes = math.floor(minutes)
-	local reason = clean(table.concat(args, ' ', 3))
-	pending[id] = {
-		minutes = minutes, reason = reason,
-		admin = src == 0 and 'console' or nameOf(src), player = nameOf(id),
-		uid = GetPlayerIdentifierByType(id, 'uid'), license = GetPlayerIdentifierByType(id, 'license'),
-	}
-	reply(src, ('%s is being picked up (%s).'):format(nameOf(id), minutes == 0 and 'permanent' or (minutes .. ' min')))
-	TriggerClientEvent('vinished:scene', id, { minutes = minutes, reason = reason, test = false })
-	SetTimeout((Config.MaxSceneSeconds + math.max(0, (Config.RideSeconds or 6) - 6)) * 1000, function() ban(id) end)   -- safety net
+	local ok, err = startPickup(id, minutes, clean(table.concat(args, ' ', 3)), src == 0 and 'console' or nameOf(src), false)
+	if ok then reply(src, ('%s is being picked up (%s).'):format(nameOf(id), minutes == 0 and 'permanent' or (math.floor(minutes) .. ' min')))
+	else reply(src, ('Cannot pick up %s: %s'):format(tostring(id), err)) end
 end
+
+-- ========================= For other resources / anti-cheats =========================
+-- Full experience + VI:MP ban:   exports['vinished']:Vinish(playerId, minutes, reason)   (minutes 0 = permanent)
+-- Only the scene, you ban yourself: exports['vinished']:Scene(playerId, reason)
+-- Or from a server script by event:  TriggerEvent('vinished:deport', playerId, minutes, reason)
+-- Is someone already on the way out:  exports['vinished']:IsPending(playerId)
+exports('Vinish', function(id, minutes, reason) return startPickup(id, minutes, reason, 'anti-cheat', false) end)
+exports('Scene',  function(id, reason)          return startPickup(id, 0, reason, 'anti-cheat', true) end)
+exports('IsPending', function(id) return pending[tonumber(id) or -1] ~= nil end)
+AddEventHandler('vinished:deport', function(id, minutes, reason) startPickup(id, minutes, reason, 'event', false) end)
+AddEventHandler('vinished:deportScene', function(id, reason) startPickup(id, 0, reason, 'event', true) end)
 
 local function cmdTest(src, args)
 	if src == 0 then print('[vinished] the test command works in game only') return end

@@ -62,11 +62,33 @@ No own ban database: bans live where VI:MP keeps them (`bans.json`), so `unban` 
 - **Only the banned player sees the van.** VI:MP does not share NPCs between players; the others just see them vanish.
 - **VI:MP 0.3.8 has no `DoScreenFadeOut/In` and no `SetVehicleColours`.** The black screen is drawn by the resource's
   own page; the van keeps the colour the game gives it (a bright yellow men-in-black van has its charm).
-- **Ride music: "Meow Polka" by DJ TARS.** Tuba, squeezebox and a choir of synthetic cats, all made from scratch –
-  no samples, MIT like the rest. It ends on the wrong chord, on purpose: the final note never comes. 😼
+- **Ride music: "Meow Polka" by DJ TARS.** Tuba, squeezebox and a choir of… dogs. The meow is the one
+  Schrubbdiwupp's dogs made on his old Arma Epoch server – yes, his dogs meowed. MIT like the rest. It ends on the wrong chord, on purpose: the final note never comes. 😼
   Want your own song? Drop an `.ogg`/`.mp3` into `html/` and set `Config.RideMusic` – mind the rights if you share it.
 - Anything the game build cannot do is reported in the server log (`[vinished] <player> reports: …`).
 - Tested on VI:MP **0.3.8-beta.1**.
+
+## For other anti-cheats
+
+VInished can be the punishment any anti-cheat triggers. One line and the cheater gets the full van experience
+before the ban. From any server script:
+
+```lua
+-- full experience + VI:MP's ban (minutes 0 = permanent):
+exports['vinished']:Vinish(playerId, 0, 'Cheating: explosion spam')
+
+-- only the scene, you record the ban yourself:
+exports['vinished']:Scene(playerId, 'Cheating')
+
+-- or by event (same thing):
+TriggerEvent('vinished:deport', playerId, 0, 'Cheating')
+
+-- already on the way out?
+if not exports['vinished']:IsPending(playerId) then ... end
+```
+
+`Vinish`/`Scene` return `true`, or `false` plus a short reason (player offline, already being picked up).
+It needs `ensure vinished` before the anti-cheat that calls it.
 
 ## Credits
 
@@ -79,8 +101,10 @@ MIT licensed: use it, change it, ship it – just keep the names in.
 
 Bann mit Show für VI:MP: Ein Van holt den Spieler ab, Männer in Anzügen, Schwarzbild, Fahrt, „ABGEHOLT“ – danach
 das eingebaute `ban` von VI:MP. Befehle: `/vban <ID> <Minuten|0> <Grund>`, `/vbantest [ID]` (nur Show, kein Bann); `/vinish` und `/vinishtest` gehen weiter.
+Für Anti-Cheats: `exports['vinished']:Vinish(id, minuten, grund)` (0 = für immer) oder `TriggerEvent('vinished:deport', id, minuten, grund)` – eine Zeile, volles Van-Erlebnis vor dem Bann.
+
 Einbau: Ordner nach `resources`, in die `server.cfg` `ensure vinished` und `add_ace resource.vinished command.ban allow`.
 Texte auf dem Bildschirm automatisch Deutsch oder Englisch. Während der Fahrt läuft die „Miau-Polka“ von DJ TARS
-(selbst gemacht, MIT); eigenes Lied über `Config.RideMusic`.
+(selbst gemacht, gesungen vom Miau der Hunde von Schrubbis altem Epoch-Server, MIT); eigenes Lied über `Config.RideMusic`.
 
 *Schrubbdiwupp & TARS – Miau!* 🐾
