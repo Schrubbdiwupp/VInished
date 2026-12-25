@@ -15,8 +15,11 @@ No own ban database: bans live where VI:MP keeps them (`bans.json`), so `unban` 
 
 | Command | Who | What |
 |---|---|---|
-| `/vinish <player id> <minutes> <reason>` | admins | The scene, then the ban. `0` minutes = permanent. Also works from the server console. |
-| `/vinishtest [player id]` | admins | Only the scene, **no ban**. Without an id: on yourself. You end up where you stood. |
+| `/vban <player id> <minutes> <reason>` | admins | The scene, then the ban. `0` minutes = permanent. Also works from the server console. |
+| `/vbantest [player id]` | admins | Only the scene, **no ban**. Without an id: on yourself. You end up where you stood. |
+
+`/vinish` and `/vinishtest` still work as second names. Rename them in `Config.Commands` if `vban` is taken on your server
+(but never `ban` – that is VI:MP's own command, which VInished calls at the end).
 | `unban <identifier\|#n>` / `banlist` | admins | VI:MP's own commands, unchanged. |
 
 ## Install
@@ -41,10 +44,14 @@ No own ban database: bans live where VI:MP keeps them (`bans.json`), so `unban` 
 
 | Key | Default | Meaning |
 |---|---|---|
-| `Config.Permission` | `command.ban` | ACE object for `/vinish` and `/vinishtest` |
+| `Config.Permission` | `command.ban` | ACE object for the commands |
+| `Config.Commands` | `vban`/`vinish`, `vbantest`/`vinishtest` | Command names, the first one shows in help texts |
 | `Config.MaxSceneSeconds` | `20` | The ban happens after this many seconds **at the latest**, scene or not |
 | `Config.Vans` | Speedo, Burrito, Granger | 64-bit model keys, the first that spawns is used |
 | `Config.Agents` | `cs_hitman`, … | Model names of the men in suits |
+| `Config.RideMusic` | `meow_polka.ogg` | Music during the ride (file in `html/`, also list it in `files { }` of `fxmanifest.lua`); `''` = none |
+| `Config.RideVolume` | `0.5` | 0.0 – 1.0 |
+| `Config.RideSeconds` | `8` | How long the van drives with the player inside |
 | `Config.Language` | `auto` | `auto` (German for a German game, else English), `de`, `en` |
 | `Config.Texts` | EN + DE | All texts on screen |
 
@@ -55,6 +62,9 @@ No own ban database: bans live where VI:MP keeps them (`bans.json`), so `unban` 
 - **Only the banned player sees the van.** VI:MP does not share NPCs between players; the others just see them vanish.
 - **VI:MP 0.3.8 has no `DoScreenFadeOut/In` and no `SetVehicleColours`.** The black screen is drawn by the resource's
   own page; the van keeps the colour the game gives it (a bright yellow men-in-black van has its charm).
+- **Ride music: "Meow Polka" by DJ TARS.** Tuba, squeezebox and a choir of synthetic cats, all made from scratch –
+  no samples, MIT like the rest. It ends on the wrong chord, on purpose: the final note never comes. 😼
+  Want your own song? Drop an `.ogg`/`.mp3` into `html/` and set `Config.RideMusic` – mind the rights if you share it.
 - Anything the game build cannot do is reported in the server log (`[vinished] <player> reports: …`).
 - Tested on VI:MP **0.3.8-beta.1**.
 
@@ -68,8 +78,9 @@ MIT licensed: use it, change it, ship it – just keep the names in.
 ### Kurz auf Deutsch
 
 Bann mit Show für VI:MP: Ein Van holt den Spieler ab, Männer in Anzügen, Schwarzbild, Fahrt, „ABGEHOLT“ – danach
-das eingebaute `ban` von VI:MP. Befehle: `/vinish <ID> <Minuten|0> <Grund>`, `/vinishtest [ID]` (nur Show, kein Bann).
+das eingebaute `ban` von VI:MP. Befehle: `/vban <ID> <Minuten|0> <Grund>`, `/vbantest [ID]` (nur Show, kein Bann); `/vinish` und `/vinishtest` gehen weiter.
 Einbau: Ordner nach `resources`, in die `server.cfg` `ensure vinished` und `add_ace resource.vinished command.ban allow`.
-Texte auf dem Bildschirm automatisch Deutsch oder Englisch.
+Texte auf dem Bildschirm automatisch Deutsch oder Englisch. Während der Fahrt läuft die „Miau-Polka“ von DJ TARS
+(selbst gemacht, MIT); eigenes Lied über `Config.RideMusic`.
 
 *Schrubbdiwupp & TARS – Miau!* 🐾

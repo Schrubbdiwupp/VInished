@@ -130,11 +130,14 @@ local function scene(d)
 			end
 		end)
 	end
+	if Config.RideMusic and Config.RideMusic ~= '' then
+		ui({ type = 'music', file = Config.RideMusic, volume = Config.RideVolume or 0.5 })
+	end
 	ui({ type = 'banner', title = T.title,
 		reason = T.reason:format(d.reason or '?'),
 		duration = (d.minutes or 0) == 0 and T.permanent or T.duration:format(d.minutes),
 		test = d.test and T.test or nil })
-	Wait(6000)
+	Wait(math.max(3, Config.RideSeconds or 6) * 1000)
 	black(true, 900)
 
 	if #missing > 0 then TriggerServerEvent('vinished:log', table.concat(missing, ' | ')) end
@@ -147,6 +150,7 @@ local function scene(d)
 		try('SetGameKeyboardBlocked', SetGameKeyboardBlocked, false)
 		try('SetEntityInvincible', SetEntityInvincible, PlayerPedId(), false)
 		Wait(500)
+		ui({ type = 'music_stop' })
 		ui({ type = 'off' })
 		black(false, 700)
 		ui({ type = 'toast', text = T.test_done })
@@ -168,6 +172,7 @@ RegisterNetEvent('vinished:scene', function(d)
 			pcall(SetGameKeyboardBlocked, false)
 			pcall(FreezeEntityPosition, PlayerPedId(), false)
 			pcall(SetEntityInvincible, PlayerPedId(), false)
+			ui({ type = 'music_stop' })
 			ui({ type = 'off' })
 			ui({ type = 'black', on = false, ms = 300 })
 			running = false

@@ -31,7 +31,12 @@
   <div id="toast"></div>
 <script>
 const $ = id => document.getElementById(id);
-let shoutTimer = null, toastTimer = null;
+let shoutTimer = null, toastTimer = null, music = null;
+function musicStop(ms) {
+  if (!music) return;
+  const a = music; music = null; const v0 = a.volume, steps = 20; let i = 0;
+  const iv = setInterval(() => { i++; a.volume = Math.max(0, v0 * (1 - i / steps)); if (i >= steps) { clearInterval(iv); a.pause(); } }, (ms || 800) / steps);
+}
 window.addEventListener('message', e => {
   const d = e.data || {};
   if (d.type === 'shout') {
@@ -47,6 +52,12 @@ window.addEventListener('message', e => {
     $('black').style.opacity = d.on ? '1' : '0';
   } else if (d.type === 'off') {
     $('banner').style.display = 'none'; $('shout').style.display = 'none';
+  } else if (d.type === 'music') {
+    musicStop(100);
+    music = new Audio(d.file); music.loop = true; music.volume = Math.min(1, Math.max(0, d.volume ?? 0.5));
+    music.play().catch(() => {});
+  } else if (d.type === 'music_stop') {
+    musicStop(800);
   } else if (d.type === 'toast') {
     $('toast').textContent = d.text; $('toast').style.display = 'block';
     clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').style.display = 'none', 4000);
